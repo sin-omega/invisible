@@ -2,49 +2,192 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>ZW-STEG // PORTAL</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IN-VISIBLE // PORTAL</title>
     <style>
-        :root { --bg: #f4f4f6; --text: #111; --accent: #ff3300; --panel: #fff; }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Courier New', monospace; font-weight: bold; border-radius: 0!important; }
-        body { background: var(--bg); color: var(--text); padding: 20px; }
-        .wrap { max-width: 600px; margin: 0 auto; }
-        header, .panel { background: var(--panel); border: 3px solid var(--text); padding: 20px; margin-bottom: 20px; box-shadow: 6px 6px 0 var(--text); }
-        h1 { font-size: 1.3rem; text-transform: uppercase; }
-        label { display: block; margin: 10px 0 5px; font-size: 0.85rem; color: #555; text-transform: uppercase; }
-        input, textarea { width: 100%; background: #eaeaea; border: 2px solid var(--text); padding: 10px; font-size: 1rem; }
-        .btn { width: 100%; background: var(--panel); border: 2px solid var(--text); padding: 10px; cursor: pointer; text-transform: uppercase; margin: 10px 0; box-shadow: 4px 4px 0 var(--text); }
+        :root { 
+            --bg: #f4f4f6; 
+            --text: #111; 
+            --accent: #ff3300; 
+            --panel: #fff; 
+        }
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            font-family: 'Courier New', monospace; 
+            font-weight: bold; 
+            border-radius: 0!important; 
+        }
+        
+        /* Forces the app to perfectly fit the screen with zero scrolling */
+        body { 
+            background: var(--bg); 
+            color: var(--text); 
+            padding: 20px; 
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .wrap { 
+            width: 100%;
+            max-width: 900px; 
+            height: 100%;
+            max-height: 550px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header { 
+            background: var(--panel); 
+            border: 3px solid var(--text); 
+            padding: 15px 20px; 
+            margin-bottom: 20px; 
+            box-shadow: 6px 6px 0 var(--text); 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        h1 { font-size: 1.6rem; text-transform: uppercase; letter-spacing: -1px; }
+        .subtitle { font-size: 0.85rem; color: #555; font-weight: normal; margin-top: 2px; }
+        
+        /* Language Toggle Button Style */
+        .lang-switch {
+            background: var(--panel);
+            border: 2px solid var(--text);
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            box-shadow: 3px 3px 0 var(--text);
+            transition: transform 0.1s;
+        }
+        .lang-switch:hover { background: var(--text); color: var(--panel); }
+        .lang-switch:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--text); }
+
+        /* Multi-column workspace to keep everything visible at a glance */
+        .workspace {
+            display: flex;
+            gap: 20px;
+            flex: 1;
+            min-height: 0; 
+        }
+        
+        .panel { 
+            flex: 1;
+            background: var(--panel); 
+            border: 3px solid var(--text); 
+            padding: 20px; 
+            box-shadow: 6px 6px 0 var(--text); 
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        h2 { font-size: 1.2rem; margin-bottom: 5px; border-bottom: 2px dashed var(--text); padding-bottom: 5px; }
+        label { display: block; margin: 8px 0 3px; font-size: 0.8rem; color: #555; text-transform: uppercase; }
+        input, textarea { width: 100%; background: #eaeaea; border: 2px solid var(--text); padding: 8px; font-size: 0.95rem; resize: none; }
+        textarea { flex: 1; min-height: 50px; }
+        
+        .btn { width: 100%; background: var(--panel); border: 2px solid var(--text); padding: 10px; cursor: pointer; text-transform: uppercase; margin-top: 10px; box-shadow: 4px 4px 0 var(--text); }
         .btn:hover { background: var(--accent); color: #fff; }
+        .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--text); }
         .btn-accent { background: var(--accent); color: #fff; }
+        .btn-accent:hover { background: var(--text); }
+
+        /* Responsive fallback if viewport height gets too small */
+        @media (max-width: 700px) {
+            body { overflow-y: auto; height: auto; padding: 10px; }
+            .wrap { max-height: none; }
+            .workspace { flex-direction: column; }
+        }
     </style>
 </head>
 <body>
     <div class="wrap">
-        <header><h1>IN-VISIBLE message in message</h1></header>
-        <div class="panel">
-            <h2>ENCODE</h2>
-            <label>Cover Text</label><input type="text" id="c" value="Let's grab lunch tomorrow.">
-            <label>Secret Text</label><input type="text" id="s" value="Bring the documents">
-            <button class="btn btn-accent" onclick="e()">Encode</button>
-            <label>Output</label><textarea id="eo" rows="2" readonly></textarea>
-            <button class="btn" id="cb" onclick="cp()">Copy Output</button>
-        </div>
-        <div class="panel">
-            <h2>DECODE</h2>
-            <label>Paste Text</label><textarea id="di" rows="2"></textarea>
-            <button class="btn btn-accent" onclick="d()">Decode</button>
-            <label>Secret Found</label><input type="text" id="do" readonly>
+        <header>
+            <div>
+                <h1>IN-VISIBLE</h1>
+                <div class="subtitle" id="sub-title" data-en="hidden invisible messages" data-pl="ukryte niewidzialne wiadomości">hidden invisible messages</div>
+            </div>
+            <button class="lang-switch" onclick="toggleLang()" id="lang-btn">PL</button>
+        </header>
+        
+        <div class="workspace">
+            <div class="panel">
+                <h2 id="lbl-encode" data-en="ENCODE" data-pl="KODOWANIE">ENCODE</h2>
+                <div>
+                    <label id="lbl-cover" data-en="Cover Text" data-pl="Tekst jawny">Cover Text</label>
+                    <input type="text" id="c" value="Let's grab lunch tomorrow.">
+                    
+                    <label id="lbl-secret" data-en="Secret Text" data-pl="Ukryty tekst">Secret Text</label>
+                    <input type="text" id="s" value="Bring the documents">
+                </div>
+                <button class="btn btn-accent" id="btn-encode" data-en="Encode" data-pl="Zakoduj" onclick="e()">Encode</button>
+                
+                <label id="lbl-output" data-en="Output" data-pl="Wynik końcowy">Output</label>
+                <textarea id="eo" readonly></textarea>
+                <button class="btn" id="cb" data-en="Copy Output" data-pl="Kopiuj wynik" onclick="cp()">Copy Output</button>
+            </div>
+            
+            <div class="panel">
+                <h2 id="lbl-decode" data-en="DECODE" data-pl="DEKODOWANIE">DECODE</h2>
+                <label id="lbl-paste" data-en="Paste Text" data-pl="Wklej tekst tutaj">Paste Text</label>
+                <textarea id="di"></textarea>
+                <button class="btn btn-accent" id="btn-decode" data-en="Decode" data-pl="Odkoduj" onclick="d()">Decode</button>
+                
+                <div>
+                    <label id="lbl-found" data-en="Secret Found" data-pl="Znaleziony sekret">Secret Found</label>
+                    <input type="text" id="do" readonly>
+                </div>
+            </div>
         </div>
     </div>
+
     <script>
+        let currentLang = 'EN';
+        
+        // Dictionary for asynchronous status text changes (like copy actions)
+        const dictionary = {
+            EN: { copied: "Copied!", copy: "Copy Output" },
+            PL: { copied: "Skopiowano!", copy: "Kopiuj wynik" }
+        };
+
+        function toggleLang() {
+            currentLang = currentLang === 'EN' ? 'PL' : 'EN';
+            document.getElementById('lang-btn').innerText = currentLang === 'EN' ? 'PL' : 'EN';
+            
+            // Translate all elements with language attributes
+            document.querySelectorAll('[data-en]').forEach(element => {
+                element.innerText = element.getAttribute(`data-${currentLang.toLowerCase()}`);
+            });
+        }
+
         async function e(){
             const r = await fetch('/api/encode',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cover:document.getElementById('c').value,secret:document.getElementById('s').value})});
             const d = await r.json(); document.getElementById('eo').value = d.encoded||d.error;
         }
+
         async function d(){
             const r = await fetch('/api/decode',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:document.getElementById('di').value})});
             const d = await r.json(); document.getElementById('do').value = d.secret!==undefined?d.secret:d.error;
         }
-        function cp(){ const o=document.getElementById('eo'); o.select(); navigator.clipboard.writeText(o.value); document.getElementById('cb').innerText="Copied!"; setTimeout(()=>{document.getElementById('cb').innerText="Copy Output"},1500); }
+
+        function cp(){ 
+            const o=document.getElementById('eo'); 
+            o.select(); 
+            navigator.clipboard.writeText(o.value); 
+            
+            const cb = document.getElementById('cb');
+            cb.innerText = dictionary[currentLang].copied; 
+            setTimeout(() => {
+                cb.innerText = dictionary[currentLang].copy;
+            }, 1500); 
+        }
     </script>
 </body>
 </html>
