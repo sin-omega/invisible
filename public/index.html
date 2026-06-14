@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ZW-STEG // PORTAL</title>
+    <style>
+        :root { --bg: #f4f4f6; --text: #111; --accent: #ff3300; --panel: #fff; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Courier New', monospace; font-weight: bold; border-radius: 0!important; }
+        body { background: var(--bg); color: var(--text); padding: 20px; }
+        .wrap { max-width: 600px; margin: 0 auto; }
+        header, .panel { background: var(--panel); border: 3px solid var(--text); padding: 20px; margin-bottom: 20px; box-shadow: 6px 6px 0 var(--text); }
+        h1 { font-size: 1.3rem; text-transform: uppercase; }
+        label { display: block; margin: 10px 0 5px; font-size: 0.85rem; color: #555; text-transform: uppercase; }
+        input, textarea { width: 100%; background: #eaeaea; border: 2px solid var(--text); padding: 10px; font-size: 1rem; }
+        .btn { width: 100%; background: var(--panel); border: 2px solid var(--text); padding: 10px; cursor: pointer; text-transform: uppercase; margin: 10px 0; box-shadow: 4px 4px 0 var(--text); }
+        .btn:hover { background: var(--accent); color: #fff; }
+        .btn-accent { background: var(--accent); color: #fff; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header><h1>// ZW-STEG LIGHT v2.0</h1></header>
+        <div class="panel">
+            <h2>[01] ENCODER</h2>
+            <label>Cover Text</label><input type="text" id="c" value="Let's grab lunch tomorrow.">
+            <label>Secret Text</label><input type="text" id="s" value="Bring the documents">
+            <button class="btn btn-accent" onclick="e()">Encode</button>
+            <label>Output</label><textarea id="eo" rows="2" readonly></textarea>
+            <button class="btn" id="cb" onclick="cp()">Copy Output</button>
+        </div>
+        <div class="panel">
+            <h2>[02] DECODER</h2>
+            <label>Paste Text</label><textarea id="di" rows="2"></textarea>
+            <button class="btn btn-accent" onclick="d()">Decode</button>
+            <label>Secret Found</label><input type="text" id="do" readonly>
+        </div>
+    </div>
+    <script>
+        async function e(){
+            const r = await fetch('/api/encode',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cover:document.getElementById('c').value,secret:document.getElementById('s').value})});
+            const d = await r.json(); document.getElementById('eo').value = d.encoded||d.error;
+        }
+        async function d(){
+            const r = await fetch('/api/decode',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:document.getElementById('di').value})});
+            const d = await r.json(); document.getElementById('do').value = d.secret!==undefined?d.secret:d.error;
+        }
+        function cp(){ const o=document.getElementById('eo'); o.select(); navigator.clipboard.writeText(o.value); document.getElementById('cb').innerText="Copied!"; setTimeout(()=>{document.getElementById('cb').innerText="Copy Output"},1500); }
+    </script>
+</body>
+</html>
